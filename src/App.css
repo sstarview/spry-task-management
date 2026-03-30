@@ -51,7 +51,7 @@
 }
 
 .btn-create {
-  width: 100%; /* Full width on mobile looks better */
+  width: 100%;
   max-width: 400px;
   padding: 14px;
   background-color: var(--accent);
@@ -72,28 +72,14 @@
   filter: brightness(0.9);
 }
 
-/* #input,
 #task-list {
-  @media (min-width: 1024px) {
-    padding: 0 20px 20px;
-    gap: 18px;
-  }
-} */
-
-#task-list {
-  padding: 0 20px 40px; /* Space at the bottom for scrolling */
-}
-
-#task-list ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  padding: 0 20px 40px;
   display: flex;
   flex-direction: column;
-  gap: 16px; /* Space between task cards */
+  gap: 16px;
 }
 
-#task-list li {
+#task-list .list {
   display: block;
   background: var(--bg);
   border: 1px solid var(--border);
@@ -104,8 +90,12 @@
   transition: transform 0.2s ease;
 }
 
-#task-list li:hover {
-  border-color: var(--accent-border);
+#task-list .edit-list {
+  padding: 0;
+
+  form {
+    margin: 0;
+  }
 }
 
 #task-list h3 {
@@ -152,19 +142,6 @@
   transition: all 0.2s;
 }
 
-.btn-delete {
-  color: #ef4444 !important; /* Soft Red */
-  border-color: #fecaca !important;
-}
-
-.btn-delete:hover {
-  background: #fef2f2;
-}
-
-li {
-  display: flex;
-}
-
 form {
   display: flex;
   flex-direction: column;
@@ -183,7 +160,7 @@ form {
 
 .form-group {
   display: flex;
-  align-items: center; /* Keeps label and input vertically aligned */
+  align-items: center;
   gap: 12px;
   width: 100%;
 }
@@ -193,18 +170,18 @@ form {
   font-size: 14px;
   font-weight: 500;
   color: var(--text-h);
-  text-align: left; /* Aligns labels to the left edge */
+  text-align: left;
 }
 
 input,
 select {
-  flex: 2; /* Gives the input twice the space of the label */
+  flex: 2;
   padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--bg);
   color: var(--text);
-  font-size: 16px; /* Prevents auto-zoom on mobile Safari */
+  font-size: 16px;
   font-family: var(--sans);
 }
 
@@ -214,15 +191,6 @@ select:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent-bg);
 }
-
-/* #input form {
-  background: var(--accent-bg);
-  border: 2px solid var(--accent-border);
-  padding: 20px;
-  margin: 10px 20px;
-  border-radius: 16px;
-  animation: fadeIn 0.3s ease;
-} */
 
 @keyframes fadeIn {
   from {
@@ -235,7 +203,6 @@ select:focus {
   }
 }
 
-/* Specific styling for the button row */
 .form-group:last-of-type {
   margin-top: 10px;
   gap: 10px;
@@ -253,15 +220,15 @@ select:focus {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px; /* Replaces the inline margin-left */
+  gap: 10px;
   padding: 16px 20px;
   margin-top: 10px;
 }
 
 .list-controls select,
 .list-controls button {
-  flex: 1; /* Makes them equal width on mobile */
-  height: 44px; /* Optimal height for finger taps */
+  flex: 1;
+  height: 44px;
   padding: 0 12px;
   border-radius: 8px;
   border: 1px solid var(--border);
@@ -275,128 +242,21 @@ select:focus {
   box-shadow: var(--shadow);
 }
 
-/* Specific styling for the Select Dropdown */
 .list-controls select {
-  appearance: none; /* Removes default browser arrow */
+  appearance: none;
   background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6375' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 10px center;
   padding-right: 32px;
 }
 
-/* Hover/Focus states */
 .list-controls select:focus,
 .list-controls button:hover {
   border-color: var(--accent);
   outline: none;
 }
 
-/* Active state for the button */
 .list-controls button:active {
   transform: scale(0.97);
   background-color: var(--accent-bg);
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (min-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
 }

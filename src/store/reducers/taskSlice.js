@@ -1,4 +1,4 @@
-import { createSlice, current } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 
 const taskSlice = createSlice({
   name: "task",
@@ -9,24 +9,25 @@ const taskSlice = createSlice({
     },
   },
   reducers: {
-    create: (state, action) => {
-      // console.log("create", action, current(state.tasks));
+    createTask: (state, action) => {
       state.tasks.push(action.payload);
 
       localStorage.setItem("tasks", JSON.stringify(state.tasks));
     },
-    read: (state) => {
-      console.log("read", state);
+    updateTask: (state, action) => {
+      const currentIndex = state.tasks.findIndex(
+        (t) => t.id === action.payload.id,
+      );
+      state.tasks[currentIndex] = action.payload;
+      localStorage.setItem("tasks", JSON.stringify(state.tasks));
     },
-    update: (state) => {
-      console.log("update", state);
-    },
-    delete: (state) => {
-      console.log("delete", state);
+    deleteTask: (state, action) => {
+      state.tasks = state.tasks.filter((t) => t.id !== action.payload);
+      localStorage.setItem("tasks", JSON.stringify(state.tasks));
     },
   },
 });
 
-export const { create, read, update } = taskSlice.actions;
+export const { createTask, updateTask, deleteTask } = taskSlice.actions;
 
 export default taskSlice.reducer;

@@ -1,7 +1,7 @@
 import { useDispatch } from "react-redux";
-import { create, update } from "../store/reducers/taskSlice";
+import { createTask, updateTask } from "../store/reducers/taskSlice";
 
-const Form = ({ task, onCancel }) => {
+const Form = ({ task, onCancel, editingId }) => {
   const dispatch = useDispatch();
 
   const handleSubmit = (event) => {
@@ -22,15 +22,16 @@ const Form = ({ task, onCancel }) => {
     };
 
     if (task?.id) {
-      dispatch(update(newTask));
+      dispatch(updateTask(newTask));
+      onCancel();
     } else {
-      dispatch(create(newTask));
+      dispatch(createTask(newTask));
       event.currentTarget.reset();
     }
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className={`${editingId ? "open" : ""}`} onSubmit={handleSubmit}>
       <div className="form-group">
         <label htmlFor="title">Title:</label>
         <input
@@ -63,7 +64,13 @@ const Form = ({ task, onCancel }) => {
 
       <div className="form-group">
         <label htmlFor="dueDate">Due Date:</label>
-        <input id="dueDate" name="dueDate" type="date" required />
+        <input
+          defaultValue={task?.dueDate}
+          id="dueDate"
+          name="dueDate"
+          type="date"
+          required
+        />
       </div>
       <br />
 
