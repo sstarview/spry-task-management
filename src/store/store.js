@@ -3,7 +3,7 @@ import taskSlice from "./reducers/taskSlice";
 
 const store = configureStore({
   reducer: {
-    todo: taskSlice,
+    task: taskSlice,
   },
 });
 
