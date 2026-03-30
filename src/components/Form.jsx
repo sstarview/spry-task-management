@@ -1,9 +1,45 @@
-const Form = ({ task, onCancel, onSave }) => {
+import { useDispatch } from "react-redux";
+import { create, update } from "../store/reducers/taskSlice";
+
+const Form = ({ task, onCancel }) => {
+  const dispatch = useDispatch();
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const data = Object.fromEntries(formData.entries());
+
+    if (!data.title.trim() || !data.dueDate) {
+      alert("Please fill out all mandatory fields.");
+      return;
+    }
+
+    const newTask = {
+      ...data,
+      title: data.title.trim(),
+      description: data?.description.trim(),
+      id: task?.id || Date.now(),
+    };
+
+    if (task?.id) {
+      dispatch(update(newTask));
+    } else {
+      dispatch(create(newTask));
+      event.currentTarget.reset();
+    }
+  };
+
   return (
-    <form>
+    <form onSubmit={handleSubmit}>
       <div className="form-group">
         <label htmlFor="title">Title:</label>
-        <input id="title" name="title" type="text" defaultValue={task?.title} />
+        <input
+          id="title"
+          name="title"
+          type="text"
+          defaultValue={task?.title}
+          required
+        />
       </div>
       <div className="form-group">
         <label htmlFor="description">Description: </label>
@@ -27,7 +63,7 @@ const Form = ({ task, onCancel, onSave }) => {
 
       <div className="form-group">
         <label htmlFor="dueDate">Due Date:</label>
-        <input id="dueDate" name="dueDate" type="date" />
+        <input id="dueDate" name="dueDate" type="date" required />
       </div>
       <br />
 
@@ -35,9 +71,7 @@ const Form = ({ task, onCancel, onSave }) => {
         <button type="button" onClick={onCancel}>
           Cancel
         </button>
-        <button type="button" onClick={onSave}>
-          Save
-        </button>
+        <button type="submit">Save</button>
       </div>
     </form>
   );
