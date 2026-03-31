@@ -4,9 +4,8 @@ const taskSlice = createSlice({
   name: "task",
   initialState: {
     tasks: JSON.parse(localStorage.getItem("tasks")) || [],
-    filter: {
-      status: "All",
-    },
+    statusFilter: "All",
+    sortByDueDate: false,
   },
   reducers: {
     createTask: (state, action) => {
@@ -25,9 +24,21 @@ const taskSlice = createSlice({
       state.tasks = state.tasks.filter((t) => t.id !== action.payload);
       localStorage.setItem("tasks", JSON.stringify(state.tasks));
     },
+    setFilter: (state, action) => {
+      state.statusFilter = action.payload;
+    },
+    toggleSortByDueDate: (state) => {
+      state.sortByDueDate = !state.sortByDueDate;
+    },
   },
 });
 
-export const { createTask, updateTask, deleteTask } = taskSlice.actions;
+export const {
+  createTask,
+  updateTask,
+  deleteTask,
+  setFilter,
+  toggleSortByDueDate,
+} = taskSlice.actions;
 
 export default taskSlice.reducer;

@@ -1,8 +1,8 @@
-const Header = () => {
+const Header = ({ title }) => {
   return (
     <section id="center">
       <div className="hero">
-        <h1>Task Management Dashboard</h1>
+        <h1>{title}</h1>
       </div>
     </section>
   );

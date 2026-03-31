@@ -6,8 +6,21 @@ import { deleteTask } from "../store/reducers/taskSlice";
 const TasksArea = () => {
   const [editingId, setEditingId] = useState(null);
 
-  const tasks = useSelector((state) => state.task.tasks);
+  const { tasks, statusFilter, sortByDueDate } = useSelector(
+    (state) => state.task,
+  );
   const dispatch = useDispatch();
+
+  const filteredTasks = tasks.filter((task) => {
+    if (statusFilter === "All") return true;
+    return task.status === statusFilter;
+  });
+
+  const displayTasks = sortByDueDate
+    ? [...filteredTasks].sort(
+        (a, b) => new Date(a.dueDate) - new Date(b.dueDate),
+      )
+    : filteredTasks;
 
   const handleDelete = (task) => {
     if (window.confirm(`Want to delete task ${task.title}`)) {
@@ -16,7 +29,7 @@ const TasksArea = () => {
   };
   return (
     <section id="task-list">
-      {tasks.map((task) => (
+      {displayTasks.map((task) => (
         <div key={task?.id}>
           {editingId === task?.id ? (
             <div className="edit-list">
@@ -42,6 +55,7 @@ const TasksArea = () => {
                 </span>
               </div>
 
+              {/* can be seperated to one reusable components but skipped */}
               <div className="actions" style={{ marginTop: "10px" }}>
                 <button onClick={() => setEditingId(task.id)}>Edit</button>
                 <button onClick={() => handleDelete(task)}>Delete</button>

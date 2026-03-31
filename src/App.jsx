@@ -8,7 +8,7 @@ import TasksArea from "./components/tasks";
 function App() {
   return (
     <>
-      <Header />
+      <Header title="Task Management Dashboard" />
       <SummaryCard />
       <InputSection />
       <TaskAction />

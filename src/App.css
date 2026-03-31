@@ -48,6 +48,12 @@
   padding: 20px;
   display: flex;
   justify-content: center;
+
+  @media (min-width: 1024px) {
+    display: block;
+    margin: 0 auto;
+    width: 500px;
+  }
 }
 
 .btn-create {
@@ -67,16 +73,15 @@
   box-shadow: var(--shadow);
 }
 
-.btn-create:active {
-  transform: scale(0.98);
-  filter: brightness(0.9);
-}
-
 #task-list {
-  padding: 0 20px 40px;
+  padding: 20px 20px 40px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
 #task-list .list {
@@ -95,6 +100,7 @@
 
   form {
     margin: 0;
+    box-sizing: border-box;
   }
 }
 
@@ -163,6 +169,7 @@ form {
   align-items: center;
   gap: 12px;
   width: 100%;
+  flex-wrap: wrap;
 }
 
 .form-group label {
@@ -222,7 +229,10 @@ select:focus {
   align-items: center;
   gap: 10px;
   padding: 16px 20px;
-  margin-top: 10px;
+  margin: 10px auto 0;
+  max-width: 600px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .list-controls select,
@@ -244,7 +254,6 @@ select:focus {
 
 .list-controls select {
   appearance: none;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6375' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 10px center;
   padding-right: 32px;
